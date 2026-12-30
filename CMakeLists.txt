@@ -69,3 +69,5 @@ add_example(virtual_functions performance/virtual_functions/virtual_functions.cp
 add_program(bench_virtual performance/virtual_functions/bench_virtual.cpp)
 add_trap(non_virtual_destructor performance/virtual_functions/traps/non_virtual_destructor.cpp
          "new-delete-type-mismatch|detected memory leaks")
+
+add_program(bench_measuring performance/measuring/bench_measuring.cpp)

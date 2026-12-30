@@ -20,6 +20,7 @@ What C++ costs at run time: small programs behind the memory management and perf
 
 | Topic | Code | Post |
 |---|---|---|
+| Benchmark rules: deleted work, noise, cold runs | [performance/measuring](performance/measuring) | [Measuring performance](https://sungjaejung1031.github.io/blog/cpp-topics/performance/measuring) |
 | Latency, loop order, `vector` vs `list`, AoS vs SoA | [performance/cache_locality](performance/cache_locality) | [Cache locality](https://sungjaejung1031.github.io/blog/cpp-topics/performance/cache-locality) |
 | Copies, moves, `noexcept`, NRVO | [performance/move_semantics](performance/move_semantics) | [Move semantics](https://sungjaejung1031.github.io/blog/cpp-topics/performance/move-semantics) |
 | vtables, lost inlining, `final`, CRTP, `std::variant` | [performance/virtual_functions](performance/virtual_functions) | [Virtual functions](https://sungjaejung1031.github.io/blog/cpp-topics/performance/virtual-functions) |
@@ -48,6 +49,7 @@ build/bench_shared_ptr                                   # contention rows need 
 build/bench_cache_locality
 build/bench_move
 build/bench_virtual
+build/bench_measuring
 build/frag_demo alternate; build/frag_demo first-half
 
 # Same binary, another allocator
