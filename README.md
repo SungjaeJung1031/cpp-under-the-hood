@@ -22,6 +22,7 @@ What C++ costs at run time: small programs behind the memory management and perf
 |---|---|---|
 | Latency, loop order, `vector` vs `list`, AoS vs SoA | [performance/cache_locality](performance/cache_locality) | [Cache locality](https://sungjaejung1031.github.io/blog/cpp-topics/performance/cache-locality) |
 | Copies, moves, `noexcept`, NRVO | [performance/move_semantics](performance/move_semantics) | [Move semantics](https://sungjaejung1031.github.io/blog/cpp-topics/performance/move-semantics) |
+| vtables, lost inlining, `final`, CRTP, `std::variant` | [performance/virtual_functions](performance/virtual_functions) | [Virtual functions](https://sungjaejung1031.github.io/blog/cpp-topics/performance/virtual-functions) |
 
 ## Build and test
 
@@ -46,6 +47,7 @@ build/bench_allocators
 build/bench_shared_ptr                                   # contention rows need 4 cores
 build/bench_cache_locality
 build/bench_move
+build/bench_virtual
 build/frag_demo alternate; build/frag_demo first-half
 
 # Same binary, another allocator
@@ -55,8 +57,9 @@ LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libjemalloc.so.2 build/rss_demo
 
 ## Traps
 
-The programs in `traps/` are broken on purpose: `stack_overflow` and `double_owner`. In an ASan
-build, `ctest` runs them and passes when the expected report appears.
+The programs in `traps/` are broken on purpose: `stack_overflow`, `double_owner` and
+`non_virtual_destructor`. In an ASan build, `ctest` runs them and passes when the expected report
+appears.
 
 ## License
 

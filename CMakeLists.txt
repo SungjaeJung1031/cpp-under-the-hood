@@ -64,3 +64,8 @@ add_program(bench_cache_locality performance/cache_locality/bench_cache_locality
 
 add_example(move_semantics performance/move_semantics/move_semantics.cpp)
 add_program(bench_move performance/move_semantics/bench_move.cpp)
+
+add_example(virtual_functions performance/virtual_functions/virtual_functions.cpp)
+add_program(bench_virtual performance/virtual_functions/bench_virtual.cpp)
+add_trap(non_virtual_destructor performance/virtual_functions/traps/non_virtual_destructor.cpp
+         "new-delete-type-mismatch|detected memory leaks")
