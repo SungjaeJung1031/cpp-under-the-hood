@@ -1,4 +1,4 @@
-// Why benchmarks need rules: deleted work, noise, and a cold first run.
+// Why benchmarks need rules: deleted work, noise, and a cold first run. Also: the real clock speed.
 #include <algorithm>
 #include <chrono>
 #include <cstddef>
@@ -62,7 +62,39 @@ void cold_start() {
   }
 }
 
+// The real clock speed, from an instruction whose cost in cycles is known. On recent Intel cores a
+// 64-bit imul takes 3 cycles to produce its result, and one can start every cycle.
+void clock_speed() {
+#if defined(__x86_64__)
+  constexpr int kRounds = 100'000;
+  constexpr double kMuls = 9.0 * kRounds;
+  unsigned long a = 3, b = 5, c = 7;
+  // Each multiplication needs the result of the one before it.
+  const double chained = best_ns(200, [&] {
+    for (int i = 0; i < kRounds; ++i)
+      asm volatile(
+          "imul %0, %0\n imul %0, %0\n imul %0, %0\n"
+          "imul %0, %0\n imul %0, %0\n imul %0, %0\n"
+          "imul %0, %0\n imul %0, %0\n imul %0, %0\n"
+          : "+r"(a));
+  });
+  // Three separate chains: the CPU can overlap them.
+  const double independent = best_ns(200, [&] {
+    for (int i = 0; i < kRounds; ++i)
+      asm volatile(
+          "imul %0, %0\n imul %1, %1\n imul %2, %2\n"
+          "imul %0, %0\n imul %1, %1\n imul %2, %2\n"
+          "imul %0, %0\n imul %1, %1\n imul %2, %2\n"
+          : "+r"(a), "+r"(b), "+r"(c));
+  });
+  std::printf("chained imul          %10.3f ns each\n", chained / kMuls);
+  std::printf("independent imul      %10.3f ns each\n", independent / kMuls);
+  std::printf("clock (3 cycles each) %10.2f GHz\n", 3 * kMuls / chained);
+#endif
+}
+
 int main() {
+  clock_speed();
   deleted_work();
   noise();
   cold_start();
